@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 
 from stage2_tests import (EVALUATION_DIR, RAG_DIR, SYSTEM_A, SYSTEM_B, answers, holm, mean,
-                          mcnemar_exact, paired, rates, wilcoxon_signed_rank)
+                          mcnemar_exact, paired, rates, reported_rate, wilcoxon_signed_rank)
 
 SECTION_TOP_K = 3
 PARENT_SECTIONS_DOCUMENT_TITLE = "Retrieved (parent sections top-3)"
@@ -56,9 +56,9 @@ def analyze(oracle_results, retrieved_results, parent_results):
     for task in all_tasks:
         row = {"taskId": task}
         for label, system in (("apple", SYSTEM_A), ("qwen", SYSTEM_B)):
-            row.update({f"{label}Oracle": rates(oracle, system).get(task),
-                        f"{label}Retrieved": rates(retrieved, system).get(task),
-                        f"{label}Parent": rates(parent, system).get(task)})
+            row.update({f"{label}Oracle": reported_rate(oracle, task, system),
+                        f"{label}Retrieved": reported_rate(retrieved, task, system),
+                        f"{label}Parent": reported_rate(parent, task, system)})
         per_task.append(row)
 
     return {"tests": tests,

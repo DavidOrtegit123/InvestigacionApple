@@ -32,9 +32,9 @@
    "meanRateB": 0.24444444444444444,
    "wilcoxon": {
     "n": 18,
-    "w_plus": 39.0,
-    "w_minus": 132.0,
-    "p_value": 0.04166412353515625
+    "w_plus": 45.0,
+    "w_minus": 126.0,
+    "p_value": 0.08072662353515625
    }
   },
   "secondary": {
@@ -51,9 +51,9 @@
    "meanRateB": 0.43333333333333335,
    "wilcoxon": {
     "n": 29,
-    "w_plus": 78.5,
-    "w_minus": 356.5,
-    "p_value": 0.0017526820302009583
+    "w_plus": 95.0,
+    "w_minus": 340.0,
+    "p_value": 0.006449833512306213
    },
    "mcnemarFirstAnswer": {
     "b": 4,

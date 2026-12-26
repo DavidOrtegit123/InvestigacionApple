@@ -1,5 +1,6 @@
 """Unit tests for the Stage 1 retrieval tooling. Run: cd evaluation/rag && python3 -m unittest -v"""
 import unittest
+from pathlib import Path
 
 from build_rag_corpus import (build_corpus, build_manual, build_queries, check_corpus,
                               check_stripped, forbidden_tokens)
@@ -246,6 +247,24 @@ class Stage4ScorerTests(unittest.TestCase):
 
 
 class Stage4Tests(unittest.TestCase):
+    def test_extended_stage4_ties_and_holm_from_saved_answers(self):
+        from test_strength import extended_results
+
+        path = Path(__file__).resolve().parents[1] / "results/results_test_strength.json"
+        answers = json.loads(path.read_text())["answers"]
+        oracle, passages, parent, package = [
+            extended_results(answers, study) for study in ("h1b", "stage2", "stage3", "stage4")]
+        stage2 = analyze(oracle, passages)
+        stage3 = stage3_tests.analyze(oracle, passages, parent)
+        stage4 = stage4_tests.analyze(oracle, parent, package)
+        self.assertEqual(stage2["tests"]["R2"]["wilcoxon"]["p_value"], 0.015625)
+        self.assertFalse(stage3["holm"]["E1b"]["significant"])
+        self.assertEqual(stage4["tests"]["S4d"]["wilcoxon"]["p_value"], 12 / 2**11)
+        self.assertTrue(stage4["holm"]["S4d"]["significant"])
+        self.assertFalse(stage4["holm"]["S4e"]["significant"])
+        for report in (stage2, stage3, stage4):
+            self.assertEqual(json.loads(json.dumps(report)), report)
+
     def test_analyze_signs_pairing_and_family(self):
         oracle = [result("t1", "Apple", "with_rag", True), result("t1", "Qwen3-4B", "with_rag", True)]
         parent = [result("t1", "Apple", "retrieved_parent", False), result("t1", "Qwen3-4B", "retrieved_parent", True)]

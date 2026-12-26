@@ -9,7 +9,7 @@
         "n": 20,
         "w_plus": 146.0,
         "w_minus": 64.0,
-        "p_value": 0.1305675506591797
+        "p_value": 0.12714385986328125
       }
     },
     "S4b": {
@@ -19,9 +19,9 @@
       "meanPackage": 0.53,
       "wilcoxon": {
         "n": 14,
-        "w_plus": 67.0,
-        "w_minus": 38.0,
-        "p_value": 0.3841552734375
+        "w_plus": 66.0,
+        "w_minus": 39.0,
+        "p_value": 0.3990478515625
       }
     },
     "S4c": {
@@ -31,9 +31,9 @@
       "meanPackage": 0.39,
       "wilcoxon": {
         "n": 20,
-        "w_plus": 103.0,
-        "w_minus": 107.0,
-        "p_value": 0.9479866027832031
+        "w_plus": 98.5,
+        "w_minus": 111.5,
+        "p_value": 0.8375053405761719
       }
     },
     "S4d": {
@@ -54,9 +54,9 @@
       "meanQwen": 0.53,
       "wilcoxon": {
         "n": 16,
-        "w_plus": 26.0,
-        "w_minus": 110.0,
-        "p_value": 0.02777099609375
+        "w_plus": 24.0,
+        "w_minus": 112.0,
+        "p_value": 0.01983642578125
       },
       "mcnemarFirstAnswer": {
         "b": 5,
@@ -72,22 +72,22 @@
       "significant": true
     },
     "S4e": {
-      "p": 0.02777099609375,
+      "p": 0.01983642578125,
       "threshold": 0.0125,
       "significant": false
     },
     "S4a": {
-      "p": 0.1305675506591797,
+      "p": 0.12714385986328125,
       "threshold": 0.016666666666666666,
       "significant": false
     },
     "S4b": {
-      "p": 0.3841552734375,
+      "p": 0.3990478515625,
       "threshold": 0.025,
       "significant": false
     },
     "S4c": {
-      "p": 0.9479866027832031,
+      "p": 0.8375053405761719,
       "threshold": 0.05,
       "significant": false
     }

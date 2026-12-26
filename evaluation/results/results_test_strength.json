@@ -925,9 +925,9 @@
         "meanSystemB": 0.605,
         "wilcoxon": {
           "n": 20,
-          "w_plus": 34.0,
-          "w_minus": 176.0,
-          "p_value": 0.005706787109375
+          "w_plus": 33.0,
+          "w_minus": 177.0,
+          "p_value": 0.005451202392578125
         },
         "mcnemarFirstAnswer": {
           "b": 2,
@@ -941,9 +941,9 @@
         "meanSystemB": 0.5599999999999999,
         "wilcoxon": {
           "n": 19,
-          "w_plus": 33.0,
-          "w_minus": 157.0,
-          "p_value": 0.010074615478515625
+          "w_plus": 32.0,
+          "w_minus": 158.0,
+          "p_value": 0.00971221923828125
         },
         "mcnemarFirstAnswer": {
           "b": 2,
@@ -959,9 +959,9 @@
         "meanSystemB": 0.36500000000000005,
         "wilcoxon": {
           "n": 23,
-          "w_plus": 177.5,
-          "w_minus": 98.5,
-          "p_value": 0.23647737503051758
+          "w_plus": 175.0,
+          "w_minus": 101.0,
+          "p_value": 0.2666192054748535
         },
         "mcnemarFirstAnswer": {
           "b": 7,
@@ -975,9 +975,9 @@
         "meanSystemB": 0.30500000000000005,
         "wilcoxon": {
           "n": 23,
-          "w_plus": 179.0,
-          "w_minus": 97.0,
-          "p_value": 0.21876311302185059
+          "w_plus": 178.0,
+          "w_minus": 98.0,
+          "p_value": 0.2305433750152588
         },
         "mcnemarFirstAnswer": {
           "b": 7,
@@ -990,19 +990,19 @@
       "frozen": {
         "tests": {
           "R1a": {
-            "wilcoxonP": 0.007931232452392578,
+            "wilcoxonP": 0.006500244140625,
             "mcnemarFirstAnswerP": null,
             "meanOracle": 0.40499999999999997,
             "meanRetrieved": 0.195
           },
           "R1b": {
-            "wilcoxonP": 9.1552734375e-05,
+            "wilcoxonP": 7.62939453125e-05,
             "mcnemarFirstAnswerP": null,
             "meanOracle": 0.605,
             "meanRetrieved": 0.27
           },
           "R2": {
-            "wilcoxonP": 0.046875,
+            "wilcoxonP": 0.0390625,
             "mcnemarFirstAnswerP": 0.5,
             "meanApple": 0.195,
             "meanQwen": 0.27
@@ -1010,17 +1010,17 @@
         },
         "holm": {
           "R1b": {
-            "p": 9.1552734375e-05,
+            "p": 7.62939453125e-05,
             "threshold": 0.016666666666666666,
             "significant": true
           },
           "R1a": {
-            "p": 0.007931232452392578,
+            "p": 0.006500244140625,
             "threshold": 0.025,
             "significant": true
           },
           "R2": {
-            "p": 0.046875,
+            "p": 0.0390625,
             "threshold": 0.05,
             "significant": true
           }
@@ -1029,13 +1029,13 @@
       "extended": {
         "tests": {
           "R1a": {
-            "wilcoxonP": 0.0041332244873046875,
+            "wilcoxonP": 0.0035600662231445312,
             "mcnemarFirstAnswerP": null,
             "meanOracle": 0.375,
             "meanRetrieved": 0.155
           },
           "R1b": {
-            "wilcoxonP": 0.00140380859375,
+            "wilcoxonP": 0.0012969970703125,
             "mcnemarFirstAnswerP": null,
             "meanOracle": 0.5599999999999999,
             "meanRetrieved": 0.26
@@ -1049,12 +1049,12 @@
         },
         "holm": {
           "R1b": {
-            "p": 0.00140380859375,
+            "p": 0.0012969970703125,
             "threshold": 0.016666666666666666,
             "significant": true
           },
           "R1a": {
-            "p": 0.0041332244873046875,
+            "p": 0.0035600662231445312,
             "threshold": 0.025,
             "significant": true
           },
@@ -1070,19 +1070,19 @@
       "frozen": {
         "tests": {
           "E1a": {
-            "wilcoxonP": 0.0679931640625,
+            "wilcoxonP": 0.0802459716796875,
             "mcnemarFirstAnswerP": null,
             "meanRetrieved": 0.195,
             "meanParent": 0.3
           },
           "E1b": {
-            "wilcoxonP": 0.016876220703125,
+            "wilcoxonP": 0.013702392578125,
             "mcnemarFirstAnswerP": null,
             "meanRetrieved": 0.27,
             "meanParent": 0.4699999999999999
           },
           "E2": {
-            "wilcoxonP": 0.0015869140625,
+            "wilcoxonP": 0.001220703125,
             "mcnemarFirstAnswerP": 0.0703125,
             "meanApple": 0.3,
             "meanQwen": 0.4699999999999999
@@ -1090,17 +1090,17 @@
         },
         "holm": {
           "E2": {
-            "p": 0.0015869140625,
+            "p": 0.001220703125,
             "threshold": 0.016666666666666666,
             "significant": true
           },
           "E1b": {
-            "p": 0.016876220703125,
+            "p": 0.013702392578125,
             "threshold": 0.025,
             "significant": true
           },
           "E1a": {
-            "p": 0.0679931640625,
+            "p": 0.0802459716796875,
             "threshold": 0.05,
             "significant": false
           }
@@ -1109,19 +1109,19 @@
       "extended": {
         "tests": {
           "E1a": {
-            "wilcoxonP": 0.090789794921875,
+            "wilcoxonP": 0.089324951171875,
             "mcnemarFirstAnswerP": null,
             "meanRetrieved": 0.155,
             "meanParent": 0.255
           },
           "E1b": {
-            "wilcoxonP": 0.0699310302734375,
+            "wilcoxonP": 0.062835693359375,
             "mcnemarFirstAnswerP": null,
             "meanRetrieved": 0.26,
             "meanParent": 0.41999999999999993
           },
           "E2": {
-            "wilcoxonP": 0.0029296875,
+            "wilcoxonP": 0.002777099609375,
             "mcnemarFirstAnswerP": 0.015625,
             "meanApple": 0.255,
             "meanQwen": 0.41999999999999993
@@ -1129,17 +1129,17 @@
         },
         "holm": {
           "E2": {
-            "p": 0.0029296875,
+            "p": 0.002777099609375,
             "threshold": 0.016666666666666666,
             "significant": true
           },
           "E1b": {
-            "p": 0.0699310302734375,
+            "p": 0.062835693359375,
             "threshold": 0.025,
             "significant": false
           },
           "E1a": {
-            "p": 0.090789794921875,
+            "p": 0.089324951171875,
             "threshold": 0.05,
             "significant": false
           }
@@ -1150,19 +1150,19 @@
       "frozen": {
         "tests": {
           "S4a": {
-            "wilcoxonP": 0.1305675506591797,
+            "wilcoxonP": 0.12714385986328125,
             "mcnemarFirstAnswerP": null,
             "meanBaseline": 0.3,
             "meanPackage": 0.39
           },
           "S4b": {
-            "wilcoxonP": 0.3841552734375,
+            "wilcoxonP": 0.3990478515625,
             "mcnemarFirstAnswerP": null,
             "meanBaseline": 0.4699999999999999,
             "meanPackage": 0.53
           },
           "S4c": {
-            "wilcoxonP": 0.9479866027832031,
+            "wilcoxonP": 0.8375053405761719,
             "mcnemarFirstAnswerP": null,
             "meanBaseline": 0.40499999999999997,
             "meanPackage": 0.39
@@ -1174,7 +1174,7 @@
             "meanPackage": 0.53
           },
           "S4e": {
-            "wilcoxonP": 0.02777099609375,
+            "wilcoxonP": 0.01983642578125,
             "mcnemarFirstAnswerP": 1.0,
             "meanApple": 0.39,
             "meanQwen": 0.53
@@ -1187,22 +1187,22 @@
             "significant": true
           },
           "S4e": {
-            "p": 0.02777099609375,
+            "p": 0.01983642578125,
             "threshold": 0.0125,
             "significant": false
           },
           "S4a": {
-            "p": 0.1305675506591797,
+            "p": 0.12714385986328125,
             "threshold": 0.016666666666666666,
             "significant": false
           },
           "S4b": {
-            "p": 0.3841552734375,
+            "p": 0.3990478515625,
             "threshold": 0.025,
             "significant": false
           },
           "S4c": {
-            "p": 0.9479866027832031,
+            "p": 0.8375053405761719,
             "threshold": 0.05,
             "significant": false
           }
@@ -1211,31 +1211,31 @@
       "extended": {
         "tests": {
           "S4a": {
-            "wilcoxonP": 0.048697471618652344,
+            "wilcoxonP": 0.04829120635986328,
             "mcnemarFirstAnswerP": null,
             "meanBaseline": 0.255,
             "meanPackage": 0.38
           },
           "S4b": {
-            "wilcoxonP": 0.480712890625,
+            "wilcoxonP": 0.549285888671875,
             "mcnemarFirstAnswerP": null,
             "meanBaseline": 0.41999999999999993,
             "meanPackage": 0.4700000000000001
           },
           "S4c": {
-            "wilcoxonP": 0.8189792633056641,
+            "wilcoxonP": 0.9636573791503906,
             "mcnemarFirstAnswerP": null,
             "meanBaseline": 0.375,
             "meanPackage": 0.38
           },
           "S4d": {
-            "wilcoxonP": 0.01171875,
+            "wilcoxonP": 0.005859375,
             "mcnemarFirstAnswerP": null,
             "meanBaseline": 0.5599999999999999,
             "meanPackage": 0.4700000000000001
           },
           "S4e": {
-            "wilcoxonP": 0.23239898681640625,
+            "wilcoxonP": 0.17888641357421875,
             "mcnemarFirstAnswerP": 1.0,
             "meanApple": 0.38,
             "meanQwen": 0.4700000000000001
@@ -1243,27 +1243,27 @@
         },
         "holm": {
           "S4d": {
-            "p": 0.01171875,
+            "p": 0.005859375,
             "threshold": 0.01,
-            "significant": false
+            "significant": true
           },
           "S4a": {
-            "p": 0.048697471618652344,
+            "p": 0.04829120635986328,
             "threshold": 0.0125,
             "significant": false
           },
           "S4e": {
-            "p": 0.23239898681640625,
+            "p": 0.17888641357421875,
             "threshold": 0.016666666666666666,
             "significant": false
           },
           "S4b": {
-            "p": 0.480712890625,
+            "p": 0.549285888671875,
             "threshold": 0.025,
             "significant": false
           },
           "S4c": {
-            "p": 0.8189792633056641,
+            "p": 0.9636573791503906,
             "threshold": 0.05,
             "significant": false
           }
