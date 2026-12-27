@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 
 from stage2_tests import (EVALUATION_DIR, RAG_DIR, SYSTEM_A, SYSTEM_B, answers, holm, mean,
-                          mcnemar_exact, paired, rates, wilcoxon_signed_rank)
+                          mcnemar_exact, paired, rates, reported_rate, wilcoxon_signed_rank)
 
 PACKAGE_CONTEXT_DOCUMENT_TITLE = "Retrieved (OnDeviceRAG budget)"
 ANSWER_CAP = 1024
@@ -66,9 +66,9 @@ def analyze(oracle_results, parent_results, package_results):
     for task in sorted(set(t for t, _ in oracle) | set(t for t, _ in parent) | set(t for t, _ in package)):
         row = {"taskId": task}
         for label, system in (("apple", SYSTEM_A), ("qwen", SYSTEM_B)):
-            row.update({f"{label}Oracle": rates(oracle, system).get(task),
-                        f"{label}Parent": rates(parent, system).get(task),
-                        f"{label}Package": rates(package, system).get(task)})
+            row.update({f"{label}Oracle": reported_rate(oracle, task, system),
+                        f"{label}Parent": reported_rate(parent, task, system),
+                        f"{label}Package": reported_rate(package, task, system)})
         per_task.append(row)
 
     return {"tests": tests,

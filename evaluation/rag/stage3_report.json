@@ -7,9 +7,9 @@
       "meanParent": 0.3,
       "wilcoxon": {
         "n": 17,
-        "w_plus": 115.0,
-        "w_minus": 38.0,
-        "p_value": 0.0679931640625
+        "w_plus": 113.0,
+        "w_minus": 40.0,
+        "p_value": 0.0802459716796875
       }
     },
     "E1b": {
@@ -19,9 +19,9 @@
       "meanParent": 0.4699999999999999,
       "wilcoxon": {
         "n": 16,
-        "w_plus": 112.5,
-        "w_minus": 23.5,
-        "p_value": 0.016876220703125
+        "w_plus": 114.0,
+        "w_minus": 22.0,
+        "p_value": 0.013702392578125
       }
     },
     "E2": {
@@ -30,9 +30,9 @@
       "meanQwen": 0.4699999999999999,
       "wilcoxon": {
         "n": 16,
-        "w_plus": 11.0,
-        "w_minus": 125.0,
-        "p_value": 0.0015869140625
+        "w_plus": 9.5,
+        "w_minus": 126.5,
+        "p_value": 0.001220703125
       },
       "mcnemarFirstAnswer": {
         "b": 1,
@@ -43,17 +43,17 @@
   },
   "holm": {
     "E2": {
-      "p": 0.0015869140625,
+      "p": 0.001220703125,
       "threshold": 0.016666666666666666,
       "significant": true
     },
     "E1b": {
-      "p": 0.016876220703125,
+      "p": 0.013702392578125,
       "threshold": 0.025,
       "significant": true
     },
     "E1a": {
-      "p": 0.0679931640625,
+      "p": 0.0802459716796875,
       "threshold": 0.05,
       "significant": false
     }

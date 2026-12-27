@@ -59,22 +59,31 @@ python3 score_code_tasks.py \
 
 # Spanish pilot transcripts: add --tasks-dir pilot/tasks_pilot_es
 
-# RAG stages (see each script's --help for the full argument list)
+# Include the phone transcripts to check retrieved text against the Mac reference.
 python3 rag/stage2_tests.py \
     --oracle results/results_followup_qwen3_4b.json \
     --retrieved results/results_rag_stage2.json \
+    --transcripts transcripts/prototype-on-device-transcript-1792526133.json \
+                  transcripts/prototype-on-device-transcript-1792530423.json \
+                  transcripts/prototype-on-device-transcript-1792537895.json \
     -o rag/stage2_report.json
 
 python3 rag/stage3_tests.py \
     --oracle results/results_followup_qwen3_4b.json \
     --retrieved results/results_rag_stage2.json \
     --parent results/results_rag_stage3.json \
+    --transcripts transcripts/prototype-on-device-transcript-1792544444.json \
+                  transcripts/prototype-on-device-transcript-1792554527.json \
+                  transcripts/prototype-on-device-transcript-1792560385.json \
     -o rag/stage3_report.json
 
 python3 rag/stage4_tests.py \
     --oracle results/results_followup_qwen3_4b.json \
     --parent results/results_rag_stage3.json \
     --package results/results_rag_stage4.json \
+    --transcripts transcripts/prototype-on-device-transcript-1793762422.json \
+                  transcripts/prototype-on-device-transcript-1793771191.json \
+                  transcripts/prototype-on-device-transcript-1793822669.json \
     -o rag/stage4_report.json
 
 # Step A (test strength) and thermal analysis
@@ -82,8 +91,20 @@ python3 test_strength.py            # ~4 min, writes results/results_test_streng
 python3 thermal_analysis.py -o results/thermal_report.json
 
 # External benchmarks (need the pinned Python env, see external/*/design.md)
-cd external/codeupdatearena && python3 score_cua.py prototype-on-device-transcript-1794545449.json prototype-on-device-transcript-1794549887.json prototype-on-device-transcript-1794590618.json -o results_cua.json
-cd external/humaneval_evoeval && python3 score_he.py prototype-on-device-transcript-1794785571.json prototype-on-device-transcript-1794788530.json prototype-on-device-transcript-1794791652.json -o results_he.json
+(
+    cd external/codeupdatearena &&
+    python3 score_cua.py \
+        prototype-on-device-transcript-1794545449.json \
+        prototype-on-device-transcript-1794549887.json \
+        prototype-on-device-transcript-1794590618.json -o results_cua.json
+)
+(
+    cd external/humaneval_evoeval &&
+    python3 score_he.py \
+        prototype-on-device-transcript-1794785571.json \
+        prototype-on-device-transcript-1794788530.json \
+        prototype-on-device-transcript-1794791652.json -o results_he.json
+)
 ```
 
 ## Tools
@@ -91,7 +112,7 @@ cd external/humaneval_evoeval && python3 score_he.py prototype-on-device-transcr
 | File | Purpose |
 |---|---|
 | `score_code_tasks.py` | Extracts the code from each answer (pre-specified rule), runs it against the task's test, reports pass@1 per system/condition/task and the H1 tests |
-| `code_task_runner.py` | Sandboxed, timeout-guarded execution of one candidate |
+| `code_task_runner.py` | Runs one candidate in a separate process with a timeout. This does not provide a security sandbox. |
 | `h1_tests.py` | Exact Wilcoxon signed-rank and McNemar (no scipy) |
 | `validate_tasks.py` | Checks every task's reference solution passes its own test |
 | `test_strength.py`, `extended_tests/` | Step A: EvalPlus-style extended tests (+ deliberately wrong "mutant" versions that must fail them) |

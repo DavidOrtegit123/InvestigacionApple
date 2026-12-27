@@ -21,7 +21,7 @@ RAG_DIR = Path(__file__).resolve().parent
 EVALUATION_DIR = RAG_DIR.parent
 sys.path.insert(0, str(EVALUATION_DIR))
 
-from h1_tests import mcnemar_exact, wilcoxon_signed_rank  # noqa: E402
+from h1_tests import exact_pass_rate, mcnemar_exact, wilcoxon_signed_rank  # noqa: E402
 
 ALPHA = 0.05
 SYSTEM_A = "Apple"
@@ -40,11 +40,17 @@ def answers(results, condition):
 
 
 def rates(answer_lists, system):
-    return {task: sum(v) / len(v) for (task, s), v in answer_lists.items() if s == system}
+    return {task: exact_pass_rate(v) for (task, s), v in answer_lists.items() if s == system}
+
+
+def reported_rate(answer_lists, task, system):
+    """JSON reports use decimal rates and null for missing task/system pairs."""
+    outcomes = answer_lists.get((task, system))
+    return float(exact_pass_rate(outcomes)) if outcomes else None
 
 
 def mean(values):
-    values = list(values)
+    values = list(map(float, values))
     return sum(values) / len(values) if values else 0.0
 
 
@@ -97,7 +103,7 @@ def analyze(oracle_results, retrieved_results):
     for task in sorted(set(t for t, _ in oracle) | set(t for t, _ in retrieved)):
         row = {"taskId": task}
         for label, system in (("apple", SYSTEM_A), ("qwen", SYSTEM_B)):
-            o, r = rates(oracle, system).get(task), rates(retrieved, system).get(task)
+            o, r = reported_rate(oracle, task, system), reported_rate(retrieved, task, system)
             row.update({f"{label}Oracle": o, f"{label}Retrieved": r,
                         f"{label}Drop": None if o is None or r is None else o - r})
         per_task.append(row)

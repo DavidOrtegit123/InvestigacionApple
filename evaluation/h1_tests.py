@@ -12,7 +12,13 @@ Both are computed exactly in plain Python (no scipy dependency), so the
 analysis code is fixed and self-contained before the final data exists.
 """
 
+from fractions import Fraction
 from math import comb
+
+
+def exact_pass_rate(outcomes):
+    """Keep rates exact through subtraction so equal differences receive equal ranks."""
+    return Fraction(sum(outcomes), len(outcomes))
 
 
 def _average_ranks(values):
@@ -111,18 +117,21 @@ def h1_analysis(results, system_a, system_b):
     paired = [t for t in task_ids if (t, system_a) in passes and (t, system_b) in passes]
 
     rows = []
+    differences = []
     for task_id in paired:
         a = passes[(task_id, system_a)]
         b = passes[(task_id, system_b)]
+        rate_a, rate_b = exact_pass_rate(a), exact_pass_rate(b)
+        differences.append(rate_a - rate_b)
         rows.append({
             "taskId": task_id,
-            "rateA": sum(a) / len(a),
-            "rateB": sum(b) / len(b),
+            "rateA": float(rate_a),
+            "rateB": float(rate_b),
             "firstA": a[0],
             "firstB": b[0],
         })
 
-    wilcoxon = wilcoxon_signed_rank([row["rateA"] - row["rateB"] for row in rows])
+    wilcoxon = wilcoxon_signed_rank(differences)
     discordant_b = sum(1 for row in rows if row["firstA"] and not row["firstB"])
     discordant_c = sum(1 for row in rows if row["firstB"] and not row["firstA"])
     mcnemar = mcnemar_exact(discordant_b, discordant_c)
